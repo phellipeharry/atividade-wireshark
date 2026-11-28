@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor de Rede &amp; Forense — Engenheiro de Redes</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">SOC / FORENSE DE REDES • WIRESHARK MCP</div>
+        <h1>Painel da Rede Local</h1>
+        <p class="subtitle">
+          Visão em tempo real da sub-rede, dispositivos conectados, rotas e alertas baseados em evidências.
+        </p>
+      </div>
+      <div class="actions">
+        <div class="meta-pill" id="last-updated">Carregando...</div>
+        <button class="btn btn-secondary" id="btn-refresh" type="button">Atualizar Passivo</button>
+        <button class="btn btn-primary" id="btn-scan" type="button">Varrer Rede Agora</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Resumo da rede">
+      <article class="kpi-card">
+        <span class="kpi-label">Sub-rede &amp; Interface</span>
+        <strong class="kpi-value" id="kpi-subnet">—</strong>
+        <span class="kpi-foot" id="kpi-iface">—</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">IP do Roteador (Gateway)</span>
+        <strong class="kpi-value mono" id="kpi-gateway">—</strong>
+        <span class="kpi-foot mono" id="kpi-gateway-mac">—</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Dispositivos Visíveis</span>
+        <strong class="kpi-value" id="kpi-hosts">—</strong>
+        <span class="kpi-foot" id="kpi-unique">—</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Seu IP Local</span>
+        <strong class="kpi-value mono" id="kpi-local-ip">—</strong>
+        <span class="kpi-foot" id="kpi-tshark-badge">Verificando tshark...</span>
+      </article>
+    </section>
+
+    <main class="main-grid">
+      <section class="panel panel-wide">
+        <div class="panel-header">
+          <div>
+            <h2>Dispositivos na Sub-rede</h2>
+            <p class="panel-sub">Tabela ARP e alcançabilidade ICMP da interface principal</p>
+          </div>
+          <div class="controls">
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              placeholder="Filtrar por IP, MAC ou tag..."
+              aria-label="Filtrar dispositivos"
+            />
+            <div class="chip-group" role="group" aria-label="Filtros rápidos">
+              <button class="chip active" data-filter="all" type="button">Todos</button>
+              <button class="chip" data-filter="gateway" type="button">Gateway</button>
+              <button class="chip" data-filter="laa" type="button">MAC LAA</button>
+              <button class="chip" data-filter="duplicate" type="button">MAC Duplicado</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>IP</th>
+                <th>Endereço MAC</th>
+                <th>Estado ARP</th>
+                <th>ICMP</th>
+                <th>Identificação / Notas</th>
+              </tr>
+            </thead>
+            <tbody id="hosts-tbody">
+              <tr><td colspan="5" class="empty">Coletando dados da rede...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Alertas e Verificações</h2>
+            <p class="panel-sub">Fatos observados, hipóteses e filtros Wireshark</p>
+          </div>
+          <span class="count-badge" id="alert-count">0</span>
+        </div>
+        <div id="alerts-list" class="alerts-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Interfaces do Host &amp; Wireshark</h2>
+            <p class="panel-sub">Adaptadores locais, rotas principais e status do `tshark`</p>
+          </div>
+        </div>
+        <div id="interfaces-list" class="interfaces-list"></div>
+        <div id="wireshark-box" class="wireshark-box"></div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
