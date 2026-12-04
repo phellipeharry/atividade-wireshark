@@ -434,7 +434,7 @@ def _collect_edge_status(target_url: str = DEFAULT_GATEWAY_URL) -> dict[str, Any
     except (URLError, HTTPError, OSError, ValueError) as exc:
         gateway_error = str(exc)
 
-    isolation = asdict(check_offgrid.verify_off_grid(allow_lan_router_default=False))
+    isolation = asdict(check_offgrid.verify_off_grid(allow_lan_router_default=True))
     return {
         "generated_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
         "target_url": clean_url,
