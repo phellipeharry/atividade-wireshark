@@ -23,9 +23,9 @@ flowchart LR
 
 As capturas reais geradas durante a bateria de **50 requisições simultâneas** estão versionadas em [`captures/`](captures/):
 
-- [`captures/capture_offgrid_lan_11434.pcap`](captures/capture_offgrid_lan_11434.pcap) — Tráfego Cliente ↔ FastAPI Gateway (`789` pacotes IPv4, `107.465 Bytes` LAN, **`0 Bytes WAN`**, RTT TCP médio `0.012 ms`, pico `1.3136 Mbps`).
-- [`captures/capture_offgrid_ollama_11434.pcap`](captures/capture_offgrid_ollama_11434.pcap) — Tráfego FastAPI Gateway ↔ Ollama GPU `:11434` (`657` pacotes IPv4, `139.026 Bytes` LAN, **`0 Bytes WAN`**, RTT TCP médio `0.02 ms`, pico `1.3931 Mbps`).
-- [`tabela1.md`](tabela1.md) e [`resultados.json`](resultados.json) — Relatório completo da bateria de **50/50 requisições OK** (`22.09 ms/token` na RTX 3060 12GB, `0.0%` de perda de pacotes, tempo total `30.82 s`).
+- [`captures/capture_offgrid_lan_11434.pcap`](captures/capture_offgrid_lan_11434.pcap) — Tráfego Cliente ↔ FastAPI Gateway (`780` pacotes IPv4, `107.563 Bytes` LAN, **`0 Bytes WAN`**, RTT TCP médio `0.016 ms`, pico `1.3136 Mbps`).
+- [`captures/capture_offgrid_ollama_11434.pcap`](captures/capture_offgrid_ollama_11434.pcap) — Tráfego FastAPI Gateway ↔ Ollama GPU `:11434` (`616` pacotes IPv4, `136.561 Bytes` LAN, **`0 Bytes WAN`**, RTT TCP médio `0.02 ms`, pico `1.3487 Mbps`).
+- [`tabela1.md`](tabela1.md) e [`resultados.json`](resultados.json) — Relatório completo da bateria de **50/50 requisições OK** (`20.3 ms/token` na RTX 3060 12GB, `0.0%` de perda de pacotes, tempo total `27.434 s`).
 
 ---
 
