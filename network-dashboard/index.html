@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monitor de Rede &amp; Forense — Engenheiro de Redes</title>
+  <title>Monitor de Rede, Edge AI Off-Grid &amp; Wireshark</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div>
-        <div class="eyebrow">SOC / FORENSE DE REDES • WIRESHARK MCP</div>
-        <h1>Painel da Rede Local</h1>
+        <div class="eyebrow">SOC / FORENSE DE REDES • EDGE AI OFF-GRID • WIRESHARK</div>
+        <h1>Painel da Rede Local &amp; Edge AI</h1>
         <p class="subtitle">
-          Visão em tempo real da sub-rede, dispositivos conectados, rotas e alertas baseados em evidências.
+          Inspeção da sub-rede, execução do agente LLM local (porta 11434), captura PCAP e auditoria zero-WAN na web.
         </p>
       </div>
       <div class="actions">
@@ -44,6 +44,117 @@
         <strong class="kpi-value mono" id="kpi-local-ip">—</strong>
         <span class="kpi-foot" id="kpi-tshark-badge">Verificando tshark...</span>
       </article>
+    </section>
+
+    <section class="panel panel-wide edge-section" aria-label="Edge AI Off-Grid e Auditoria PCAP">
+      <div class="panel-header">
+        <div>
+          <h2>Edge AI Off-Grid (Ollama + FastAPI :11434) &amp; Capturas Wireshark</h2>
+          <p class="panel-sub">Execute o teste de 50 requisições simultâneas, teste o LLM local e audite os arquivos .pcap direto pela web</p>
+        </div>
+        <div class="edge-controls">
+          <input
+            id="edge-url-input"
+            class="search-input mono"
+            type="url"
+            value="http://127.0.0.1:11434"
+            aria-label="URL do Gateway Edge AI"
+          />
+          <select id="edge-concurrency" class="select-input" aria-label="Requisições simultâneas">
+            <option value="50" selected>50 reqs simultâneas</option>
+            <option value="25">25 reqs simultâneas</option>
+            <option value="10">10 reqs simultâneas</option>
+          </select>
+          <label class="checkbox-pill">
+            <input id="edge-capture-pcap" type="checkbox" checked />
+            <span>Capturar .pcap (Docker)</span>
+          </label>
+          <button class="btn btn-secondary" id="btn-edge-refresh" type="button">Atualizar Edge AI</button>
+          <button class="btn btn-primary" id="btn-edge-run" type="button">Executar Teste + PCAP</button>
+        </div>
+      </div>
+
+      <div class="edge-status-grid">
+        <article class="edge-stat-card">
+          <span class="kpi-label">Gateway FastAPI (:11434)</span>
+          <strong class="edge-stat-val" id="edge-gw-status">Verificando...</strong>
+          <span class="kpi-foot mono" id="edge-gw-model">—</span>
+        </article>
+        <article class="edge-stat-card">
+          <span class="kpi-label">Isolamento Off-Grid</span>
+          <strong class="edge-stat-val" id="edge-iso-status">—</strong>
+          <span class="kpi-foot mono" id="edge-iso-detail">—</span>
+        </article>
+        <article class="edge-stat-card">
+          <span class="kpi-label">Última Bateria (Tabela 1)</span>
+          <strong class="edge-stat-val" id="edge-bench-status">—</strong>
+          <span class="kpi-foot mono" id="edge-bench-detail">—</span>
+        </article>
+        <article class="edge-stat-card">
+          <span class="kpi-label">Métricas Live do Gateway</span>
+          <strong class="edge-stat-val" id="edge-live-metrics">—</strong>
+          <span class="kpi-foot mono" id="edge-live-detail">—</span>
+        </article>
+      </div>
+
+      <div id="edge-banner" class="edge-banner hidden"></div>
+
+      <div class="edge-split">
+        <div class="edge-card">
+          <div class="panel-header">
+            <div>
+              <h3>Tabela 1: Métricas de Rede e Processamento</h3>
+              <p class="panel-sub" id="tabela1-meta">Aguardando dados do benchmark...</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Métrica</th>
+                  <th>Valor Médio Observado</th>
+                </tr>
+              </thead>
+              <tbody id="tabela1-tbody">
+                <tr><td colspan="2" class="empty">Nenhum relatório executado ainda.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="edge-card">
+          <div class="panel-header">
+            <div>
+              <h3>Console de Inferência Local (`/v1/infer`)</h3>
+              <p class="panel-sub">Envia 1 prompt direto ao Llama 3 (8B) sem sair da rede local</p>
+            </div>
+          </div>
+          <div class="infer-box">
+            <textarea
+              id="infer-prompt"
+              class="infer-textarea"
+              rows="3"
+              placeholder="Digite um prompt para o Llama 3 local..."
+            >Resuma em duas frases por que rodar um LLM local e off-grid melhora a privacidade e reduz latência de rede.</textarea>
+            <div class="infer-actions">
+              <span class="kpi-foot mono" id="infer-meta">Pronto para envio local</span>
+              <button class="btn btn-primary" id="btn-infer" type="button">Enviar para Llama 3 (8B)</button>
+            </div>
+            <pre class="infer-output" id="infer-output">A resposta do modelo local aparecerá aqui.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="captures-wrap">
+        <div class="panel-header">
+          <div>
+            <h3>Capturas Wireshark (`.pcap`) &amp; Auditoria Zero-WAN</h3>
+            <p class="panel-sub">Inspeção automática dos arquivos em `captures/` com filtros prontos para o Wireshark</p>
+          </div>
+          <span class="count-badge" id="captures-count">0</span>
+        </div>
+        <div id="captures-list" class="captures-grid"></div>
+      </div>
     </section>
 
     <main class="main-grid">

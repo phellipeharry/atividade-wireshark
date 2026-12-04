@@ -86,6 +86,10 @@ h1 {
   font-weight: 600;
   cursor: pointer;
   transition: 0.15s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn:disabled {
@@ -110,6 +114,12 @@ h1 {
 
 .btn-secondary:hover:not(:disabled) {
   border-color: var(--accent);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 8px;
 }
 
 .kpi-grid {
@@ -161,6 +171,10 @@ h1 {
   grid-column: 1 / -1;
 }
 
+.edge-section {
+  margin-bottom: 18px;
+}
+
 .panel-header {
   display: flex;
   flex-wrap: wrap;
@@ -175,27 +189,189 @@ h1 {
   font-size: 17px;
 }
 
+.panel-header h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
 .panel-sub {
   margin: 2px 0 0;
   font-size: 12px;
   color: var(--muted);
 }
 
-.controls {
+.controls, .edge-controls {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
 }
 
-.search-input {
+.search-input, .select-input {
   background: var(--panel-alt);
   border: 1px solid var(--border);
   color: var(--text);
   border-radius: 8px;
   padding: 7px 11px;
   font-size: 13px;
+}
+
+.search-input {
   min-width: 220px;
+}
+
+.checkbox-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-alt);
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.edge-status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.edge-stat-card {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.edge-stat-val {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.edge-banner {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--panel-alt);
+  font-size: 13px;
+}
+
+.edge-banner.ok {
+  border-color: rgba(52, 211, 153, 0.45);
+  color: var(--ok);
+}
+
+.edge-banner.warn {
+  border-color: rgba(251, 191, 36, 0.45);
+  color: var(--warn);
+}
+
+.edge-banner.err {
+  border-color: rgba(248, 113, 113, 0.45);
+  color: var(--danger);
+}
+
+.hidden {
+  display: none;
+}
+
+.edge-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.edge-card {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.infer-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.infer-textarea {
+  width: 100%;
+  resize: vertical;
+  background: #090e17;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+.infer-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.infer-output {
+  margin: 0;
+  padding: 10px 12px;
+  background: #090e17;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 170px;
+  overflow-y: auto;
+}
+
+.captures-wrap {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.captures-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 12px;
+}
+
+.capture-card {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.capture-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.capture-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .chip-group {
@@ -271,6 +447,11 @@ tbody tr:hover {
   border-color: rgba(251, 191, 36, 0.35);
 }
 
+.badge-danger {
+  color: var(--danger);
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
 .badge-info {
   color: var(--info);
   border-color: rgba(96, 165, 250, 0.35);
@@ -310,7 +491,7 @@ tbody tr:hover {
 }
 
 .code-row {
-  margin-top: 8px;
+  margin-top: 4px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -350,7 +531,7 @@ tbody tr:hover {
 }
 
 @media (max-width: 920px) {
-  .main-grid {
+  .main-grid, .edge-split {
     grid-template-columns: 1fr;
   }
 }
