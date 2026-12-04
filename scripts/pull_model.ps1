@@ -4,6 +4,12 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+Write-Host "Construindo imagem local 'edge-pcap-sniffer' (tcpdump offline)..."
+docker build -t edge-pcap-sniffer -f scripts/Dockerfile.sniffer scripts
+if ($LASTEXITCODE -ne 0) {
+    throw "Falha ao construir imagem 'edge-pcap-sniffer'."
+}
+
 Write-Host "Conectando temporariamente o container 'edge-ollama' à rede bridge para baixar '$Model'..."
 $connectedBridge = $false
 try {

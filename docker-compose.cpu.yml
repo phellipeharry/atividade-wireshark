@@ -6,3 +6,7 @@ services:
       resources:
         reservations:
           devices: []
+
+  fastapi-gateway:
+    environment:
+      - OLLAMA_REQUEST_TIMEOUT=600.0
