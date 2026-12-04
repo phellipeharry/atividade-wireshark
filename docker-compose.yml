@@ -1,0 +1,56 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: edge-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_NUM_PARALLEL=${OLLAMA_NUM_PARALLEL:-4}
+      - OLLAMA_MAX_LOADED_MODELS=${OLLAMA_MAX_LOADED_MODELS:-1}
+      - OLLAMA_KEEP_ALIVE=30m
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - edge_internal
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  fastapi-gateway:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: edge-fastapi-gateway
+    restart: unless-stopped
+    depends_on:
+      ollama:
+        condition: service_healthy
+    ports:
+      - "${GATEWAY_PORT:-11434}:8000"
+    environment:
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://ollama:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3:8b}
+      - LAN_SUBNET=${LAN_SUBNET:-192.168.100.0/24}
+      - ENFORCE_LOCAL_ONLY=${ENFORCE_LOCAL_ONLY:-true}
+      - OLLAMA_REQUEST_TIMEOUT=${OLLAMA_REQUEST_TIMEOUT:-180.0}
+    networks:
+      - edge_internal
+      - edge_lan
+
+networks:
+  edge_internal:
+    driver: bridge
+    internal: true
+  edge_lan:
+    driver: bridge
+
+volumes:
+  ollama_data:

@@ -1,0 +1,8 @@
+# Override para ambientes de teste sem GPU NVIDIA (CPU fallback)
+# Uso: docker compose -f docker-compose.yml -f docker-compose.cpu.yml up -d --build
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices: []

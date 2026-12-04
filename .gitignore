@@ -3,5 +3,6 @@ __pycache__/
 *.pyo
 .venv/
 venv/
+.env
 .DS_Store
 Thumbs.db
